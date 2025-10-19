@@ -1,0 +1,10 @@
+(بلوك المحفظة)
+
+زر:
+- 💸 سحب -> withdraw
+- 🔙 رجوع -> /start
+
+=== كود BJS لعرض المحفظة ===
+var data = Bot.getProperty('user_'+user.telegramid);
+if(!data) data={balance:0, referrals:0, invited_by:null};
+Bot.sendMessage('🪙 رصيدك الحالي: ' + data.balance.toFixed(3) + ' نقطة\n👥 عدد الإحالات: ' + data.referrals);

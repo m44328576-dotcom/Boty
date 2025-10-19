@@ -1,0 +1,21 @@
+🔗 قسم الإحالة:
+
+رابط الإحالة الخاص بك:
+https://t.me/{{bot.username}}?start={{user.id}}
+
+كل شخص يسجل برابطك يمنحك نقاطًا تلقائيًا 💰
+
+زر:
+- 🔙 رجوع -> /start
+
+=== كود BJS لمعالجة الإحالة ===
+// ضع هذا الكود في مكان استقبال الرسائل (on start / on new user) بحيث يقرأ param start
+var ref = message.raw_text.split(' ')[1];
+if(ref && ref != user.telegramid){
+  var inviter = Bot.getProperty('user_'+ref);
+  if(!inviter) inviter={balance:0, referrals:0};
+  inviter.referrals += 1;
+  inviter.balance += 0.001; // كل إحالة 0.001 نقطة
+  Bot.setProperty('user_'+ref, inviter, 'json');
+  user.setProperty('invited_by', ref, 'string');
+}
